@@ -1,0 +1,147 @@
+<!-- liste-contacts.component.html -->
+<div>
+    <h2>Contacts ({{ contacts.length }})</h2>
+    <!-- Boutons filtre (Event Binding) -->
+    <button (click)="filtreActif = null">Tous ({{ contacts.length }})</button>
+    <button (click)="filtreActif = true">Actifs</button>
+    <button (click)="filtreActif = false">Inactifs</button>
+    <!-- @if : message si liste vide -->
+    @if (contactsFiltres.length === 0) {
+    <p>Aucun contact dans cette catégorie.</p>
+    }
+    <!-- @if / @else if / @else -->
+    @if (contacts.length > 10) {
+    <p>📈 Carnet bien rempli !</p>
+    } @else if (contacts.length > 0) {
+    <p>📈 {{ contacts.length }} contact(s) enregistré(s)</p>
+    } @else {
+    <p>📈 Le carnet est vide.</p>
+    }
+</div>
+
+<!--affichage du contacts-->
+<!-- @for avec variables $index, $first, $last, $even, $count -->
+<ul>
+    @for (c of contactsFiltres; track c.email; let i = $index) {
+<!--     <li>
+    
+    <span>{{ i + 1 }}</span>
+    
+    <strong>{{ c.nom }}</strong> — {{ c.email }}
+    
+    @if (c.actif) { <span>📈 Actif</span> }
+    @else { <span>📈 Inactif</span> }
+   
+    @if ($first) { <small> (Premier)</small> }
+    @if ($last) { <small> (Dernier)</small> }
+    @switch (c.role) {
+        @case ('admin') {
+        <span>📈 Admin</span>
+        }
+        @case ('user') {
+        <span>📈 Utilisateur</span>
+        }
+        @case ('guest') {
+        <span>📈 Visiteur</span>
+        }
+        @default {
+        <span>❓ Rôle inconnu</span>
+        }
+        }
+</li> -->
+
+
+    
+
+<li [ngClass]="{
+    'contact-actif': c.actif,
+    'contact-inactif': !c.actif,
+    'top-score': c.score >= 16,
+    'premier-item': $first
+    }">
+    {{ c.nom }} — Score : {{ c.score }}/20
+    </li>
+    <!-- Forme 2 : expression de classe concatenée -->
+    <span [ngClass]="'score-' + (c.score >= 16 ? 'excellent' :
+    c.score >= 10 ? 'passable' : 'echec')">
+    {{ c.score }}/20
+    </span>
+
+} @empty {
+<li>Aucun résultat pour ce filtre.</li>
+}
+</ul>
+<!-- Bonus : @for avec $even/$odd pour lignes alternées -->
+<table>
+@for (c of contacts; track c.email; let pair = $even) {
+<tr [style.background]="pair ? '#F5F5F5' : '#FFFFFF'">
+<td>{{ c.nom }}</td>
+<td>{{ c.score }}/20</td>
+</tr>
+<!-- Dans le @for, après le nom -->
+
+
+}
+</table>
+<br> 
+<p style="color: brown;">EXERCICE 3</p>
+<br> 
+
+<ul>
+    @for (c of contactsFiltres; track c.email; let i = $index) {
+<!-- Survol jaune par défaut -->
+<li appSurvol>{{ c.nom }}</li>
+<!-- Survol avec couleur personnalisée -->
+<li [appSurvol]="'lightblue'">{{ c.nom }}</li>
+
+<!-- Couleur selon le rôle du contact -->
+<li [appSurvol]="c.role === 'admin' ? '#FFE0E0' : '#E0F0FF'">
+    {{ c.nom }} ({{ c.role }})
+    </li>
+    <!-- Directive @HostBinding -->
+    <div appHighlight [isActive]="c.actif">
+    Élément actif qui réagit au survol
+    </div>
+}
+</ul>
+
+<br> 
+<p style="color: brown;">EXERCICE 4</p>
+<br> 
+
+<ul>
+
+@for (c of contacts; track c.email; let i = $index) {
+    <li>
+    <!-- Numéro -->
+    {{ i + 1 }}.
+    <!-- uppercase : nom en majuscules -->
+    <strong>{{ c.nom | uppercase }}</strong>
+    <!-- slice : afficher seulement les 20 premiers caractères de l'email -->
+    <em>{{ c.email | slice:0:20 }}</em>
+    <!-- Score avec number : toujours 1 décimale -->
+    Score : {{ c.score | number:'1.1-1' }}/20
+    <!-- Taux de réussite en pourcentage -->
+    ({{ c.score / 20 | percent:'1.0-0' }})
+    <!-- Date d'inscription (simulée) -->
+    {{ today | date:'dd/MM/yyyy' }}
+    <!-- Chaînage de pipes -->
+    Initiales : {{ c.nom | uppercase | slice:0:1 }}
+    </li>
+}
+</ul>
+
+@for (c of contacts; track c.email; let i = $index) {
+    <!-- Séparateur par défaut -->
+{{ c.nom | initiales }}
+<!-- Ahmed Benali --> 
+<!-- Séparateur personnalisé -->
+{{ c.nom | initiales:'-' }}
+<!-- Ahmed Benali --> 
+<!-- Chaînage avec uppercase -->
+{{ c.nom | initiales | lowercase }}
+<!-- 'A.B' (déjà en majuscules, mais démontre le chaînage) -->
+ <!-- Afficher la mention de chaque contact -->
+ {{ c.score | mention }}
+ <br><br>
+}
