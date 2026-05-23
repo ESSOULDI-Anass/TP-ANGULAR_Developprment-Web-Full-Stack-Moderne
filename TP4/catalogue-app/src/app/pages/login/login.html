@@ -1,0 +1,73 @@
+<div class="login-container">
+    <h1>🔑 Connexion</h1>
+    
+    @if (erreur) {
+      <div class="erreur">{{ erreur }}</div>
+    }
+    
+    <form (ngSubmit)="connecter()">
+      <input 
+        [(ngModel)]="email" 
+        name="email" 
+        type="email" 
+        placeholder="Adresse email" 
+        required>
+      
+      <input 
+        [(ngModel)]="password" 
+        name="password" 
+        type="password" 
+        placeholder="Mot de passe" 
+        required>
+      
+      <button type="submit">✅ Se connecter</button>
+      <button type="button" (click)="annuler()">❌ Annuler</button>
+    </form>
+    
+    <p>Essayez n'importe quel email/mot de passe pour tester.</p>
+  </div>
+  
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+    .login-container h1 {
+      text-align: center;
+    }
+    .erreur {
+      background: #ffebee;
+      color: #c62828;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 48%;
+      padding: 10px;
+      margin: 8px 1%;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button[type="submit"] {
+      background: #4CAF50;
+      color: white;
+    }
+    button[type="button"] {
+      background: #f44336;
+      color: white;
+    }
+  </style>

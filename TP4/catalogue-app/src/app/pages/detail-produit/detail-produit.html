@@ -1,0 +1,67 @@
+<div>
+  <!-- Bouton retour -->
+  <a routerLink="/produits" class="btn-return">← Retour à la liste</a>
+
+  @if (produit) {
+    <div class="fiche-produit">
+      <h1>{{ produit.nom }}</h1>
+      <p class="categorie">{{ produit.categorie }}</p>
+      <p class="description">{{ produit.description }}</p>
+      <p class="prix">{{ produit.prix | currency:'MAD':'code':'1.0-0' }}</p>
+      <p>
+        Disponibilité :
+        @if (produit.enStock) {
+          <span class="stock-ok">✅ En stock</span>
+        } @else {
+          <span class="rupture">❌ Rupture de stock</span>
+        }
+      </p>
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>❌ Produit introuvable</h2>
+      <p>Aucun produit avec l'identifiant : {{ id }}</p>
+      <a routerLink="/produits">Voir tous les produits</a>
+    </div>
+  }
+</div>
+
+<style>
+  .btn-return {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #1A1A2E;
+    text-decoration: none;
+  }
+  .fiche-produit {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    background: white;
+  }
+  .categorie {
+    color: #666;
+    font-size: 14px;
+  }
+  .description {
+    margin: 16px 0;
+    line-height: 1.5;
+  }
+  .prix {
+    font-size: 24px;
+    font-weight: bold;
+    color: #DD0031;
+  }
+  .stock-ok {
+    color: #4CAF50;
+    font-weight: bold;
+  }
+  .rupture {
+    color: #f44336;
+    font-weight: bold;
+  }
+  .not-found {
+    text-align: center;
+    padding: 40px;
+  }
+</style>

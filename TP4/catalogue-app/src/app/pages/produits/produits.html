@@ -1,0 +1,66 @@
+<div>
+  <h1>📦 Catalogue - {{ produits.length }} produits</h1>
+  
+  <div class="grille-produits">
+    @for (p of produits; track p.id) {
+      <div class="carte-produit">
+        <h3>{{ p.nom }}</h3>
+        <p class="categorie">{{ p.categorie }}</p>
+        <p class="prix">{{ p.prix | currency:'MAD':'code':'1.0-0' }}</p>
+        <p [class.rupture]="!p.enStock">
+          {{ p.enStock ? '✅ En Stock' : '❌ Rupture de stock' }}
+        </p>
+        <!-- Lien dynamique vers /produits/:id -->
+        <a [routerLink]="['/produits', p.id]" class="btn-detail">
+          🔍 Voir le détail
+        </a>
+      </div>
+    }
+  </div>
+</div>
+
+<style>
+  .grille-produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .carte-produit {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .carte-produit h3 {
+    margin: 0 0 8px 0;
+    color: #1A1A2E;
+  }
+  .categorie {
+    color: #666;
+    font-size: 14px;
+    margin: 4px 0;
+  }
+  .prix {
+    font-size: 20px;
+    font-weight: bold;
+    color: #DD0031;
+    margin: 8px 0;
+  }
+  .rupture {
+    color: #f44336;
+  }
+  .btn-detail {
+    display: inline-block;
+    background: #1A1A2E;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+  .btn-detail:hover {
+    background: #DD0031;
+  }
+</style>
